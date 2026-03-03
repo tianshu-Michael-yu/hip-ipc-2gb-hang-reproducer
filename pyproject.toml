@@ -1,0 +1,15 @@
+[project]
+name = "hip-ipc-2gb-hang-reproducer"
+version = "0.1.0"
+description = "Reproducer: hipIpcOpenMemHandle hangs for allocations >= 2GB on ROCm"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch == 2.10.0",
+]
+
+[tool.uv]
+no-build-isolation-package = ["torch"]
+index-strategy = "unsafe-best-match"
+extra-index-url = [
+    "https://download.pytorch.org/whl/rocm7.1",
+]
